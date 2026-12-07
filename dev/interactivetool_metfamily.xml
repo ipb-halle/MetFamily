@@ -6,19 +6,8 @@
        <!-- <xref type="bioconductor">metfamily</xref> -->
    </xrefs>  
    <creator>
-     <!-- This currently gives a blank person icon without names nor orcid in Galaxy UI-->
-     <person>
-       <name>Steffen Neumann</name>
-       <familyName>Neumann</familyName>
-       <affiliation>Leibniz Institute of Plant Biochemistry (IPB), Halle (Saale), Germany</affiliation>
-       <orcid>0000-0002-7899-7192</orcid>       
-     </person>
-     <person>
-       <givenName>Guillaume</givenName>
-       <name>Guillaume Patoine</name>
-       <affiliation>Leibniz Institute of Plant Biochemistry (IPB), Halle (Saale), Germany</affiliation>
-       <orcid>0000-0002-3748-6644</orcid>
-     </person>
+     <person givenName="Steffen" familyName="Neumann" identifier="https://orcid.org/0000-0002-7899-7192"/>
+     <person givenName="Guillaume" familyName="Patoine" identifier="https://orcid.org/0000-0002-3748-6644"/>
    </creator>
 
   <icon src="MetFamily.png"/>
@@ -26,7 +15,7 @@
   <macros>
     <token name="@TOOL_VERSION@">1.3.14</token>
     <token name="@CONTAINER_VERSION@">4.5-0.99.14-1.3.14</token>
-    <token name="@VERSION_SUFFIX@">0</token>
+    <token name="@VERSION_SUFFIX@">1</token>
   </macros>
 
   <edam_topics>
@@ -83,8 +72,11 @@
     <environment_variable name="PROJECT_FILE">$project_file</environment_variable> -->
   </environment_variables>
   
-  <command><![CDATA[
-    #import re
+  <version_command><![CDATA[
+    Rscript -e 'source("/srv/shiny-server/version.R"); cat(sprintf("MetFamily app %s; R package %s\n", metFamilyAppVersion, packageVersion))'
+  ]]></version_command>
+
+  <command detect_errors="aggressive"><![CDATA[
     echo "[`date`] - Setting up for MetFamily as \$(id)." &&
     ## Match the container user id to the host user/group id if supplied
     if [ -n "\$USERID" ]; then
@@ -100,12 +92,13 @@
     mkdir -p ./metfamily_outputs && 
     chmod 777 ./metfamily_outputs &&
 
+    if [ -z "\$_GALAXY_JOB_HOME_DIR" ]; then
+      echo "ERROR: _GALAXY_JOB_HOME_DIR is not set." >&2
+      exit 1
+    fi &&
     echo "[`date`] - Creating Renviron" &&
-    echo "\n_GALAXY_JOB_HOME_DIR=\$_GALAXY_JOB_HOME_DIR" >> /usr/local/lib/R/etc/Renviron.site;
-
-  shiny-server 2>&1 > /var/log/metfamily-gxit-01.log
-  ## The log file can be found inside the container, for debugging purposes
-
+    printf '\n_GALAXY_JOB_HOME_DIR=%s\n' "\$_GALAXY_JOB_HOME_DIR" >> /usr/local/lib/R/etc/Renviron.site &&
+    exec shiny-server
   ]]>
   </command>
   <configfiles>
