@@ -108,13 +108,12 @@
   <inputs>
     <conditional name="input_mode">
       <param name="mode" type="select" label="Input Mode">
-        <option value="raw">Raw MS-DIAL + MS/MS + (optional) SIRIUS</option>
-        <option value="MSI">mzTab-M + MS/MS + (optional) SIRIUS</option>
+        <option value="raw">MS1 (MS-DIAL, mzTab-M) + MS/MS + (optional) SIRIUS</option>
         <option value="project">Preprocessed MetFamily Project File</option>
       </param>
       <when value="raw">
-        <param name="height_file" type="data" format="txt,csv" label="MS-DIAL Height File"
-               help="Tab-separated file (e.g., Height_*.txt) exported from MS-DIAL containing peak height information.">
+        <param name="height_file" type="data" format="txt,csv,mztab2" label="MS1 features"
+               help="MS1 quantified features (Tab-separated file (e.g., Height_*.txt) exported from MS-DIAL, or mzTab-M 2.1">
 	      </param>    
         <param name="msp_file" type="data" format="msp" label="MS/MS Spectra File (.msp)"
                help="Spectral library in MSP format exported from MS-DIAL, containing MS/MS fragmentation data." />
@@ -130,14 +129,6 @@
             <option value="NPC superclass">NPC superclass</option>
             <option value="NPC class">NPC class</option>
         </param>       
-      </when>
-      <when value="MSI">
-        <param name="mztabm_file" type="data" format="mztabm" label="mzTab-M File"
-               help="mzTab-M (version >= 2.1) exported from xcms, mzMine, MS-DIAL, or others." />
-        <param name="msp_file" type="data" format="msp" label="MS/MS Spectra File (.msp)"
-               help="Spectral library in MSP format as accepted by RForMassSpectrometry Spectra package." />
-        <param name="sirius_file" type="data" format="tabular" optional="true" label="SIRIUS/Canopus Annotation File (.tsv)"
-               help="Optional TSV file from SIRIUS with CANOPUS molecular class predictions." />
       </when>
       <when value="project">
         <param name="project_file" type="data" format="tabular" label="MetFamily Project File (.csv.gz)"
@@ -183,7 +174,8 @@ Inputs Required
 MetFamily requires the following three input files for a new analysis:
 
 1. **MS-DIAL Height File** (often ``Height_*.txt``)  
-   Contains tab-separated peak height information exported from `MS-DIAL <https://systemsomicslab.github.io/compms/msdial/main.html>`.  
+   Contains tab-separated peak height information exported from `MS-DIAL <https://systemsomicslab.github.io/compms/msdial/main.html>`.
+   Also supports mzTab-M 2.1 formatted output.   
 
 2. **MS/MS Spectra File** (``.msp``)  
    A spectral library in **MSP format** containing MS/MS fragmentation data, as exported from `MS-DIAL <https://systemsomicslab.github.io/compms/msdial/main.html>`.  .  
