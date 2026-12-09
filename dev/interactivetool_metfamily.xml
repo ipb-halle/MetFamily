@@ -119,7 +119,7 @@
         <option value="project">Preprocessed MetFamily Project File</option>
       </param>
       <when value="raw">
-        <param name="height_file" type="data" format="txt,csv,mtbls2" label="MS1 features"
+        <param name="height_file" type="data" format="txt,csv,mztab2" label="MS1 features"
                help="mzTab-M 2.1 file, or Tab-separated file (e.g., Height_*.txt) exported from MS-DIAL containing peak height information.">
 	      </param>    
         <param name="msp_file" type="data" format="msp" label="MS/MS Spectra File (.msp)"
