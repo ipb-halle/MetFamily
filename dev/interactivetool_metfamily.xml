@@ -96,16 +96,8 @@
       groupmod -g "\$GROUPID" rstudio;
     fi &&
 
-    ## This is where GalaxyConnector places files copied from Galaxy
-    mkdir -p ./metfamily_outputs && 
-    chmod 777 ./metfamily_outputs &&
-
-    echo "[`date`] - Creating Renviron" &&
-    echo "\n_GALAXY_JOB_HOME_DIR=\$_GALAXY_JOB_HOME_DIR" >> /usr/local/lib/R/etc/Renviron.site;
-
-  shiny-server ## 2>&1 > /var/log/metfamily-gxit-01.log
-  ## The log file can be found inside the container, for debugging purposes
-
+    mkdir -p ./metfamily_outputs &&
+    exec Rscript -e 'shiny::runApp("/srv/shiny-server", host = "0.0.0.0", port = 3838)' 
   ]]>
   </command>
   <configfiles>
