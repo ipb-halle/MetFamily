@@ -24,8 +24,8 @@
   <icon src="MetFamily.png"/>
   <description>Combined MS statistics and MS/MS clustering+analysis</description>
   <macros>
-    <token name="@TOOL_VERSION@">1.3.14</token>
-    <token name="@CONTAINER_VERSION@">4.5-0.99.14-1.3.14</token>
+    <token name="@TOOL_VERSION@">1.3.16</token>
+    <token name="@CONTAINER_VERSION@">4.5-0.99.15-1.3.16</token>
     <token name="@VERSION_SUFFIX@">0</token>
   </macros>
 
@@ -103,7 +103,7 @@
     echo "[`date`] - Creating Renviron" &&
     echo "\n_GALAXY_JOB_HOME_DIR=\$_GALAXY_JOB_HOME_DIR" >> /usr/local/lib/R/etc/Renviron.site;
 
-  shiny-server 2>&1 > /var/log/metfamily-gxit-01.log
+  shiny-server ## 2>&1 > /var/log/metfamily-gxit-01.log
   ## The log file can be found inside the container, for debugging purposes
 
   ]]>
