@@ -22,6 +22,8 @@ LABEL Description="MetFamily helps identifying metabolites and groups them into 
 # Needed for gx_get:
 #RUN mkdir -p /import; chmod 777 /import
 
+## Allow the Galaxy tool set pass the environment 
+RUN touch /usr/local/lib/R/etc/Renviron.site && chmod 777 /usr/local/lib/R/etc/Renviron.site
 ## Now install real MetFamily
 ADD . /tmp/MetFamily
 RUN R CMD INSTALL /tmp/MetFamily

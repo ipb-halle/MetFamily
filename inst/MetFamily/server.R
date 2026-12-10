@@ -1,7 +1,7 @@
 
 
 ## handling of errors and warnings
-errorHunting <- TRUE
+errorHunting <- FALSE
 
 
 if(errorHunting){
@@ -16,6 +16,7 @@ if(errorHunting){
   options(warn = 1, shiny.error = NULL)
   options(shiny.trace=FALSE)
   options(shiny.fullstacktrace=FALSE)
+  options(shiny.sanitize.errors = TRUE)
   options(shiny.testmode=FALSE)
   options(future.debug = FALSE)
 }
