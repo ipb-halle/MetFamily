@@ -328,11 +328,12 @@ navbarPage(
                        condition = 'input.fileInputSelection == "Galaxy History"',
                        h4("Input from Galaxy"),
                        helpText(
-                         "The data from Galaxy."
+                         "Load the inputs selected in Galaxy: an MS-DIAL height file or mzTab-M file with an MSP library and optional SIRIUS annotations, or a MetFamily project file.",
+                         "Import settings from 'Import data' also apply here. Galaxy MS1 inputs use the same reader as browser uploads."
                        ),
                        fluidRow(
                          column(width = 6,
-                                bsTooltip(id = "loadGalaxyData", title = "Press to load the example data set", placement = "bottom", trigger = "hover"),
+                                bsTooltip(id = "loadGalaxyData", title = "Press to load the inputs selected in Galaxy", placement = "bottom", trigger = "hover"),
                                 actionButton(inputId = "loadGalaxyData", label = "Load Galaxy data", class="btn-success", width = "100%")
                          ),##column
                        )##row
