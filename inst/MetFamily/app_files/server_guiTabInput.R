@@ -1,3 +1,4 @@
+source("app_files/server_functionsGalaxyInput.R", local = TRUE)
 
 #Extended task for Dataimport
 importDataTask <- ExtendedTask$new(function(fileMs1Path, fileMs2Path, fileAnnotPath, 
@@ -149,37 +150,32 @@ obsLoadExampleData <- observeEvent(input$loadExampleData, {
 })
 
 obsLoadGalaxyData <- observeEvent(input$loadGalaxyData, {
+  req(isGalaxyIE)
   disableLoadButtons()
-  loadGalaxyData <- as.numeric(input$loadGalaxyData)
-  print(paste("Observe loadGalaxyData", loadGalaxyData))
-  
-  #################################################
-  ## files
-
-  setwd(paste(Sys.getenv("_GALAXY_JOB_HOME_DIR"),"../working",sep="/"))
-  config <- jsonlite::fromJSON("metfamily-gxit-inputs.json")
-  
-  if (config$input_mode$mode == "raw") {
-    message(paste("height_file:", config$input_mode$height_file))
-    message(paste("msp_file:",    config$input_mode$msp_file))
-    message(paste("sirius_file:", config$input_mode$sirius_file))
-    message(paste("siriusFileColumnName:", config$input_mode$siriusFileColumnName))
-  } else if (config$input_mode$mode == "MSI") {
-    message(paste("mztabm_file:", config$input_mode$mztabm_file))
-    message(paste("msp_file:",    config$input_mode$msp_file))
-    message(paste("sirius_file:", config$input_mode$sirius_file))
-  } else if (config$input_mode$mode == "project") {
-    filePath <- config$input_mode$project_file
-    loadProjectFile(filePath = filePath)
-  }
-  
-  enableLoadButtons()
-  
-  ## Not here, but for completeness: 
-  ## Here is where the output would go:
-
-  setwd(paste(Sys.getenv("_GALAXY_JOB_HOME_DIR"),"../working/metfamily_outputs",sep="/"))
-  
+  tryCatch({
+    files <- readGalaxyInputs()
+    if(files$mode == "project"){
+      loadProjectFile(filePath = files$project)
+      enableLoadButtons()
+    } else {
+      columnName <- files$siriusFileColumnName
+      if(is.null(columnName) || identical(columnName, ""))
+        columnName <- input$siriusFileColumnName
+      importData(
+        TRUE,
+        fileMs1Path = files$ms1, fileMs1Name = basename(files$ms1),
+        fileMs2Path = files$ms2, fileMs2Name = basename(files$ms2),
+        fileAnnotPath = files$annotation,
+        siriusFileColumnName = columnName
+      )
+    }
+  }, error = function(e){
+    message("Galaxy input error: ", conditionMessage(e))
+    msg <- paste("Unable to load Galaxy inputs:", conditionMessage(e))
+    output$fileInfo <- renderText(msg)
+    showErrorDialog(msg)
+    enableLoadButtons()
+  })
 })
 
 
@@ -295,23 +291,21 @@ obsImportMs2Data <- observeEvent(input$importMs2Data, {
   # disableLoadButtons() now handeled by ExtendedTask observer
 })
 
-importData <- function(importMS1andMS2data){
+importData <- function(importMS1andMS2data,
+                       fileMs1Path = input$ms1DataFile$datapath,
+                       fileMs1Name = input$ms1DataFile$name,
+                       fileMs2Path = input$ms2DataFile$datapath,
+                       fileMs2Name = input$ms2DataFile$name,
+                       fileAnnotPath = input$annotationFile$datapath,
+                       siriusFileColumnName = input$siriusFileColumnName){
   #################################################
   ## files
   
   
-  if(importMS1andMS2data){
-    fileMs1Path <- input$ms1DataFile$datapath
-    fileMs1Name <- input$ms1DataFile$name
-  } else {
+  if(!importMS1andMS2data){
     fileMs1Path <- NULL
     fileMs1Name <- NULL
   }
-  fileMs2Path <- input$ms2DataFile$datapath
-  fileMs2Name <- input$ms2DataFile$name
-  
-  fileAnnotPath <- input$annotationFile$datapath
-  fileAnnotName <- input$annotationFile$name
   
   #################################################
   ## params
@@ -446,8 +440,12 @@ importData <- function(importMS1andMS2data){
   # }
   
   if(error){
+    enableLoadButtons()
     setImportState()
-    output$fileInfo <- renderText({paste("There are invalid parameter values. Please check the parameters and press 'Import MS\u00B9 and MS/MS data' again.")})
+    buttonLabel <- if(identical(input$fileInputSelection, "Galaxy History"))
+      "Load Galaxy data" else "Import MS\u00B9 and MS/MS data"
+    msg <- paste0("There are invalid parameter values. Please check the parameters and press '", buttonLabel, "' again.")
+    output$fileInfo <- renderText(msg)
     return()
   }
   
@@ -495,7 +493,7 @@ importData <- function(importMS1andMS2data){
       fileMs2Path = fileMs2Path, 
       fileAnnotPath = fileAnnotPath,
       parameterSet = parameterSet,
-      siriusFileColumnName = input$siriusFileColumnName
+      siriusFileColumnName = siriusFileColumnName
     )
     
   }, error = function(e) {
@@ -719,6 +717,13 @@ updateFileInputInfo <- function(){
   
   if(all(fileInputSelection == "Example data"))
     output$fileInfo <- renderText({paste("Please press 'Load example data' to load the full example data set")})
+  if(identical(fileInputSelection, "Galaxy History")){
+    files <- state_tabInput$importedOrLoadedFile_s_
+    output$fileInfo <- renderText({
+      if(is.null(files)) "Please press 'Load Galaxy data' to import the inputs selected in Galaxy"
+      else paste(files, collapse = "\n")
+    })
+  }
   if(all(fileInputSelection == "Load project", is.null(filePath)))
     output$fileInfo <- renderText({paste("Please select a project file and press 'Load project data'")})
   if(all(fileInputSelection == "Load project", !is.null(filePath), any(is.null(state_tabInput$importedOrLoadedFile_s_), fileName != state_tabInput$importedOrLoadedFile_s_)))

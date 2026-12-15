@@ -6,26 +6,15 @@
        <!-- <xref type="bioconductor">metfamily</xref> -->
    </xrefs>  
    <creator>
-     <!-- This currently gives a blank person icon without names nor orcid in Galaxy UI-->
-     <person>
-       <name>Steffen Neumann</name>
-       <familyName>Neumann</familyName>
-       <affiliation>Leibniz Institute of Plant Biochemistry (IPB), Halle (Saale), Germany</affiliation>
-       <orcid>0000-0002-7899-7192</orcid>       
-     </person>
-     <person>
-       <givenName>Guillaume</givenName>
-       <name>Guillaume Patoine</name>
-       <affiliation>Leibniz Institute of Plant Biochemistry (IPB), Halle (Saale), Germany</affiliation>
-       <orcid>0000-0002-3748-6644</orcid>
-     </person>
+     <person givenName="Steffen" familyName="Neumann" identifier="https://orcid.org/0000-0002-7899-7192"/>
+     <person givenName="Guillaume" familyName="Patoine" identifier="https://orcid.org/0000-0002-3748-6644"/>
    </creator>
 
   <icon src="MetFamily.png"/>
   <description>Combined MS statistics and MS/MS clustering+analysis</description>
   <macros>
-    <token name="@TOOL_VERSION@">1.3.14</token>
-    <token name="@CONTAINER_VERSION@">4.5-0.99.14-1.3.14</token>
+    <token name="@TOOL_VERSION@">1.3.16</token>
+    <token name="@CONTAINER_VERSION@">4.5-0.99.15-1.3.16</token>
     <token name="@VERSION_SUFFIX@">0</token>
   </macros>
 
@@ -72,19 +61,13 @@
     <environment_variable name="DEBUG">true</environment_variable>
     <environment_variable name="DISABLE_AUTH">true</environment_variable>
     <environment_variable name="API_KEY" inject="api_key" />
-    <!-- here are the inputs selected by the user -->
-    <!-- unless preserve-environment works, the shiny server apps won't see them
-    <environment_variable name="HEIGHT_FILE">$height_file</environment_variable>
-    <environment_variable name="MSP_FILE">$msp_file</environment_variable>
-    <environment_variable name="SIRIUS_FILE">$sirius_file</environment_variable>
-    <environment_variable name="MZTABM_FILE">$mztabm_file</environment_variable>
-    <environment_variable name="MSP_FILE">$msp_file</environment_variable>
-    <environment_variable name="SIRIUS_FILE">$sirius_file</environment_variable> 
-    <environment_variable name="PROJECT_FILE">$project_file</environment_variable> -->
-  </environment_variables>
+    </environment_variables>
   
-  <command><![CDATA[
-    #import re
+  <version_command><![CDATA[
+    Rscript -e 'source("/srv/shiny-server/version.R"); cat(sprintf("MetFamily app %s; R package %s\n", metFamilyAppVersion, packageVersion))'
+  ]]></version_command>
+
+  <command detect_errors="aggressive"><![CDATA[
     echo "[`date`] - Setting up for MetFamily as \$(id)." &&
     ## Match the container user id to the host user/group id if supplied
     if [ -n "\$USERID" ]; then
@@ -98,14 +81,12 @@
 
     ## This is where GalaxyConnector places files copied from Galaxy
     mkdir -p ./metfamily_outputs && 
-    chmod 777 ./metfamily_outputs &&
 
-    echo "[`date`] - Creating Renviron" &&
-    echo "\n_GALAXY_JOB_HOME_DIR=\$_GALAXY_JOB_HOME_DIR" >> /usr/local/lib/R/etc/Renviron.site;
-
-  shiny-server 2>&1 > /var/log/metfamily-gxit-01.log
-  ## The log file can be found inside the container, for debugging purposes
-
+    if [ -z "\$_GALAXY_JOB_HOME_DIR" ]; then
+      echo "ERROR: _GALAXY_JOB_HOME_DIR is not set." >&2
+      exit 1
+    fi &&
+    exec Rscript -e 'shiny::runApp("/srv/shiny-server", host = "0.0.0.0", port = 3838)' 
   ]]>
   </command>
   <configfiles>
@@ -115,13 +96,12 @@
   <inputs>
     <conditional name="input_mode">
       <param name="mode" type="select" label="Input Mode">
-        <option value="raw">Raw MS-DIAL + MS/MS + (optional) SIRIUS</option>
-        <option value="MSI">mzTab-M + MS/MS + (optional) SIRIUS</option>
+        <option value="raw">MS1 features + MS/MS + (optional) SIRIUS</option>
         <option value="project">Preprocessed MetFamily Project File</option>
       </param>
       <when value="raw">
-        <param name="height_file" type="data" format="txt,csv" label="MS-DIAL Height File"
-               help="Tab-separated file (e.g., Height_*.txt) exported from MS-DIAL containing peak height information.">
+        <param name="height_file" type="data" format="txt,csv,mztab2" label="MS1 features"
+               help="MS1 quantified features (Tab-separated file (e.g., Height_*.txt) exported from MS-DIAL, or mzTab-M 2.1">
 	      </param>    
         <param name="msp_file" type="data" format="msp" label="MS/MS Spectra File (.msp)"
                help="Spectral library in MSP format exported from MS-DIAL, containing MS/MS fragmentation data." />
@@ -138,14 +118,6 @@
             <option value="NPC class">NPC class</option>
         </param>       
       </when>
-      <when value="MSI">
-        <param name="mztabm_file" type="data" format="mztabm" label="mzTab-M File"
-               help="mzTab-M (version >= 2.1) exported from xcms, mzMine, MS-DIAL, or others." />
-        <param name="msp_file" type="data" format="msp" label="MS/MS Spectra File (.msp)"
-               help="Spectral library in MSP format as accepted by RForMassSpectrometry Spectra package." />
-        <param name="sirius_file" type="data" format="tabular" optional="true" label="SIRIUS/Canopus Annotation File (.tsv)"
-               help="Optional TSV file from SIRIUS with CANOPUS molecular class predictions." />
-      </when>
       <when value="project">
         <param name="project_file" type="data" format="tabular" label="MetFamily Project File (.csv.gz)"
                help="Preprocessed MetFamily project file (e.g., Project_*.csv.gz) containing integrated data and settings." />
@@ -159,17 +131,6 @@
         <discover_datasets pattern="__name_and_ext__" directory="metfamily_outputs/" assign_primary_output="true" recurse="true"/>
       </collection>
     </outputs>
-
-  <!--
-      <outputs>
-        <data name="rstudio" format="txt" label="RStudio Interactive Tool"></data>
-        <collection name="output_collection" type="list" label="RStudio outputs">
-            <discover_datasets pattern="__name_and_ext__" directory="rstudio_outputs/" assign_primary_output="true" recurse="true"/>
-        </collection>
-    </outputs>
-
-  -->
-
   <tests>
     <!-- Tests are difficult with GxITs! -->
   </tests>
@@ -188,8 +149,9 @@ Inputs Required
 ---------------
 
 MetFamily requires the following three input files for a new analysis:
-
-1. **MS-DIAL Height File** (often ``Height_*.txt``)  
+1a. **mzTab-M features  
+   An mzTab-M 2.1 file with an SMF feature section. 
+1b. **MS-DIAL Height File** (often ``Height_*.txt``)  
    Contains tab-separated peak height information exported from `MS-DIAL <https://systemsomicslab.github.io/compms/msdial/main.html>`.  
 
 2. **MS/MS Spectra File** (``.msp``)  
