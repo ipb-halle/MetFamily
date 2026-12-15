@@ -27,8 +27,6 @@ calcPlotPCAscores(
 
 \item{pcaDimensionTwo}{second PCA axis}
 
-\item{showScoresLabels}{}
-
 \item{xInterval}{numeric}
 
 \item{yInterval}{numeric}
