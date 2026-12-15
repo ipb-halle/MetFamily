@@ -1080,7 +1080,7 @@ convertToProjectFile <- function(filePeakMatrixPath,
     # Check extension for mztab, otherwise check headers
     if(tolower(tools::file_ext(filePeakMatrixPath)) == "mztab") {
       print("Detected mztab format")
-      readMzTabM(filePeakMatrixPath)
+      readMzTabM2qf(filePeakMatrixPath)
 
   } else {
     # check provider based on first line

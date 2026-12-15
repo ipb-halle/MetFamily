@@ -113,7 +113,7 @@ readMSDial <- function(file, version){
       if (length(colDataNames) > 4) {
         # parameter rows present
         nbParam <- length(colDataNames)-4
-        paramRows <- paste0("Parameter", seq_len(nb_param))
+        paramRows <- paste0("Parameter", seq_len(nbParam))
         
         colDataDefaultNames2024 <- c("Class", paramRows, "File type", "Injection order", "Batch ID")
         stopifnot(identical(colDataNames, colDataDefaultNames2024))
