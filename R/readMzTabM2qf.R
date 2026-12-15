@@ -65,7 +65,7 @@ readMzTabM2qf <- function(file) {
 
   samp_class <- if ("study_variable_group[1]" %in% metadat[,1]) {
     samp_class_name <- metadat[metadat[,1] == "study_variable_group[1]",2] %>% 
-      str_split(",") %>% 
+      stringr::str_split(",") %>% 
       unlist %>% .[3] %>% 
       make.names
     as.character(col_data0[[samp_class_name]])
@@ -84,8 +84,11 @@ readMzTabM2qf <- function(file) {
   
   
   ## rowData
+  assay_colnames <- colnames(feat_tab0) %>% 
+    .[stringr::str_starts(., "abundance_assay\\[")]
+
   row_data0 <- feat_tab0[, -which(colnames(feat_tab0) %in% assay_colnames)] %>% 
-  as.data.frame()
+    as.data.frame()
   
   rd <- row_data0
   
@@ -119,7 +122,8 @@ readMzTabM2qf <- function(file) {
   
   
   ## intensity matrix
-  assay_colnames <- colnames(feat_tab0) %>% .[str_starts(., "abundance_assay\\[")]
+  assay_colnames <- colnames(feat_tab0) %>% 
+    .[stringr::str_starts(., "abundance_assay\\[")]
   counts <- feat_tab0[, assay_colnames]
   
   # null becomes NA (and then replaced with 0)
