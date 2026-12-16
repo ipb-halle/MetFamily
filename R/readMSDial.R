@@ -75,24 +75,31 @@ readMSDial <- function(file, version){
       
       # continue
 
-    } else if (startCol == 35) {
+    } else if (startCol %in% c(35, 40)) {
       # 'newer' version
       msdVersion <- "wide"
       
-      rowDataDefaultNames2024 <- c("Alignment ID", "Average Rt(min)", "Average Mz", "Metabolite name", 
-                                   "Adduct type", "Post curation result", "Fill %", "MS/MS assigned", 
-                                   "Reference RT", "Reference m/z", "Formula", "Ontology", "INCHIKEY", 
-                                   "SMILES", "Annotation tag (VS1.0)", "RT matched", "m/z matched", 
-                                   "MS/MS matched", "Comment", "Manually modified for quantification", 
-                                   "Manually modified for annotation", "Isotope tracking parent ID", 
-                                   "Isotope tracking weight number", "RT similarity", "m/z similarity", 
-                                   "Simple dot product", "Weighted dot product", "Reverse dot product", 
-                                   "Matched peaks count", "Matched peaks percentage", "Total score", 
-                                   "S/N average", "Spectrum reference file name", "MS1 isotopic spectrum", 
-                                   "MS/MS spectrum")
-
-      stopifnot(identical(rowDataNames, rowDataDefaultNames2024))
-
+      rowDataDefaultNames2024 <- c(
+        "Alignment ID", "Average Rt(min)", "Average Mz", "Metabolite name", 
+        "Adduct type", "Post curation result", "Fill %", "MS/MS assigned", 
+        "Reference RT", "Reference m/z", "Formula", "Ontology", "INCHIKEY", 
+        "SMILES", "Annotation tag (VS1.0)", "RT matched", "m/z matched", 
+        "MS/MS matched", "Comment", "Manually modified for quantification", 
+        "Manually modified for annotation", "Isotope tracking parent ID", 
+        "Isotope tracking weight number", "RT similarity", "m/z similarity", 
+        "Simple dot product", "Weighted dot product", "Reverse dot product", 
+        "Matched peaks count", "Matched peaks percentage", "Total score", 
+        "S/N average", "Spectrum reference file name", "MS1 isotopic spectrum", 
+        "MS/MS spectrum")
+      
+      # since v5.5.261018 – 18 October 2026
+      # further processing is not affected
+      rowDataDefaultNames2026 <- c(
+        rowDataDefaultNames2024,
+        "Measured terms", "Evidence source", "Candidates found", 
+        "Candidates above threshold", "Candidates reference matched")
+      
+      stopifnot(identical(rowDataNames[1:35], rowDataDefaultNames2024))
             
       # remove average cols
       if (ncol(table) > lastCol) {
@@ -106,7 +113,7 @@ readMSDial <- function(file, version){
       if (length(colDataNames) > 4) {
         # parameter rows present
         nbParam <- length(colDataNames)-4
-        paramRows <- paste0("Parameter", seq_len(nb_param))
+        paramRows <- paste0("Parameter", seq_len(nbParam))
         
         colDataDefaultNames2024 <- c("Class", paramRows, "File type", "Injection order", "Batch ID")
         stopifnot(identical(colDataNames, colDataDefaultNames2024))
@@ -128,7 +135,6 @@ readMSDial <- function(file, version){
     colDataRaw <- table[1:startRow, startCol:ncol(table)]
     rowDataRaw <- table[startRow:nrow(table), 1:(startCol)]
     countsRaw <- table[startRow:nrow(table), startCol:ncol(table)]
-    
     
     # Extract ids and counts data
     ids <- rowDataRaw[-1, 1]
@@ -167,14 +173,19 @@ readMSDial <- function(file, version){
     }
     
     # Create SummarizedExperiment object
-    sumExp <- SummarizedExperiment::SummarizedExperiment(assays = list(counts = counts),
-                                   rowData = rowData,
-                                   colData = colData)
+    sumExp <- SummarizedExperiment::SummarizedExperiment(
+      assays = list(counts = counts),
+      rowData = rowData,
+      colData = colData
+    )
     
     ##TODO: Metadata with data source and version 
 
     # Create QFeatures object
-    qf <- QFeatures::QFeatures(list(exampleAssay = sumExp), colData = SummarizedExperiment::colData(sumExp))
+    qf <- QFeatures::QFeatures(
+      list(exampleAssay = sumExp), 
+      colData = SummarizedExperiment::colData(sumExp)
+    )
     qf
     
     ##TODO: name

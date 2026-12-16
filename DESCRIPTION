@@ -2,9 +2,9 @@ Type: Package
 Package: MetFamily
 Title: MetFamily: Discovering Regulated Metabolite Families in Untargeted
     Metabolomics Studies
-Version: 0.99.13
-Date: 2025-09-25
-Author: c( 
+Version: 0.99.15
+Date: 2026-01-28
+Authors@R: c( 
     person(given = "Hendrik", family = "Treutler", 
       role = c("aut"), email = "hendrik.treutler@ipb-halle.de"), 
     person(given = "Khabat", family = "Vahabi", 
@@ -16,7 +16,6 @@ Author: c(
     person(given = "Steffen", family =  "Neumann", email = "sneumann@ipb-halle.de", 
       role = c("aut", "cre"), comment = c(ORCID = "0000-0002-7899-7192"))
     )
-Maintainer: Steffen Neumann <sneumann@ipb-halle.de>
 Description: Untargeted discovery of metabolite families offering a bird's
     eye view of metabolic regulation in comparative metabolomics. We
     implemented the presented methodology in the easy-to-use web
@@ -50,7 +49,6 @@ Imports:
     QFeatures,
     readr,
     rlang,
-    rmzTabM,
     S4Vectors,
     scales,
     shiny,
@@ -65,14 +63,13 @@ Imports:
     tools,
     utils,
     xcms
-Remotes:
-    NorStorz/rmzTabM
 Suggests:
     caret,
     FactoMineR,
     knitr,
     lifecycle,
     pcaMethods,
+    RmzTabM,
     shinytest2,
     testthat
 VignetteBuilder: 
@@ -80,4 +77,4 @@ VignetteBuilder:
 biocViews: Software, Visualization
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.2

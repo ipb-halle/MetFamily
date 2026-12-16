@@ -15,8 +15,6 @@ parseMSP_chunk(
 )
 }
 \arguments{
-\item{fileLines}{}
-
 \item{minimumIntensityOfMaximalMS2peak}{numeric}
 
 \item{minimumProportionOfMS2peaks}{numeric}
@@ -24,8 +22,6 @@ parseMSP_chunk(
 \item{neutralLossesPrecursorToFragments}{boolean}
 
 \item{neutralLossesFragmentsToFragments}{boolean}
-
-\item{offset}{}
 
 \item{progress}{boolean}
 }

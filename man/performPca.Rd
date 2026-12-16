@@ -8,10 +8,6 @@ performPca(dataList, dataFrame2, ms1AnalysisMethod)
 }
 \arguments{
 \item{dataList}{List object}
-
-\item{dataFrame2}{}
-
-\item{ms1AnalysisMethod}{}
 }
 \value{
 A PCA list object

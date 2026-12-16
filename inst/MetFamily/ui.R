@@ -7,7 +7,7 @@ crashButton = F
 
 
 navbarPage(
-  title = div(img(src='img/Metfamily.gif',style="margin-top: -14px; padding-right:10px;padding-bottom:10px", height = 60)),
+  title = div(img(src='img/MetFamily.png',style="margin-top: -14px; padding-right:10px;padding-bottom:10px", height = 60)),
   windowTitle="MetFamily",
   footer = HTML(readLines("www/ipbfooter.html")),
   
@@ -71,7 +71,10 @@ navbarPage(
                      #actionButton(inputId = "test", label = NULL, icon = icon(name = "chevron-up", lib = "font-awesome")),#, width = NULL, ...)
                      #downloadButton('downloadReport2', 'Export analysis report'),
                      bsTooltip(id = "fileInputSelection", title = "The user is able to load a project file or to import external data", placement = "bottom", trigger = "hover"),
-                     radioButtons(inputId = "fileInputSelection", label = NULL, choices = c("Import data", "Load project", "Example data"), selected = "Load project", inline = FALSE),
+                     radioButtons(inputId = "fileInputSelection", label = NULL,
+                                  choices = c("Import data", "Load project", "Example data", 
+                                              na.omit(ifelse(isGalaxyIE, "Galaxy History", NA))),
+                                  selected = "Load project", inline = FALSE),
                      shiny::hr(),
                      conditionalPanel(
                        condition = 'input.fileInputSelection == "Load project"',
@@ -213,7 +216,7 @@ navbarPage(
                              condition = "input.doMs2PeakGroupDeisotoping",
                              fluidRow(
                                column(width = 6,
-                                      bsTooltip(id = "mzDeviationAbsolute_ms2PeakGroupDeisotoping", title = "_A MS/MS feature is considered an +1 isotopic peak if the absolute of the m/z difference to the (putative) monoisotopic peak minus 1.0033548378 (=<sup>13</sup>C - <sup>12</sup>C) is smaller or equal than this value", placement = "bottom", trigger = "hover"),
+                                      bsTooltip(id = "mzDeviationAbsolute_ms2PeakGroupDeisotoping", title = "A MS/MS feature is considered an +1 isotopic peak if the absolute of the m/z difference to the (putative) monoisotopic peak minus 1.0033548378 (=<sup>13</sup>C - <sup>12</sup>C) is smaller or equal than this value", placement = "bottom", trigger = "hover"),
                                       textInput(inputId = "mzDeviationAbsolute_ms2PeakGroupDeisotoping", label = "m/z deviation (abs.)", value = importParameterSetInit()$mzDeviationAbsolute_ms2PeakGroupDeisotoping)
                                ),##column
                                column(width = 6,
@@ -225,21 +228,21 @@ navbarPage(
                          )
                        ),
                        h4("Data file input"),
-                       p("Please choose metabolite profile (MS1 intensity, .txt or .mztab)"),
-                       bsTooltip(id = "ms1DataFile", title = "Press to choose a metabolite profile (.txt or .mztab)", placement = "bottom", trigger = "hover"),
+                       p("Please choose metabolite profile (MS1 intensity, .txt, .csv, or .mztab)"),
+                       bsTooltip(id = "ms1DataFile", title = "Press to choose a metabolite profile exported from MS-Dial, MetaboScape, or a mzTab-M file", placement = "bottom", trigger = "hover"),
                       fileInput(
                         multiple = FALSE,
                         inputId = 'ms1DataFile', 
                         label = NULL, #label = 'Choose fragment matrix file',
-                        accept = c('text/comma-separated-values', 'text/plain', 'text/tab-separated-values', '.mztab')
+                        accept = c('text/comma-separated-values', 'text/plain', 'text/tab-separated-values', '.csv', '.mztab')
                       ),
-                       p("Please choose spectral library (MS/MS, .msp)"),
+                       p("Please choose spectral library (MS/MS, .msp or .mgf)"),
                        bsTooltip(id = "ms2DataFile", title = "Press to choose a MS/MS library", placement = "bottom", trigger = "hover"),
                        fileInput(
                          multiple = FALSE,
                          inputId = 'ms2DataFile', 
                          label = NULL, #label = 'Choose fragment matrix file',
-                         accept = ".msp" #c('text/plain', 'msp')
+                         accept = c(".msp", ".mgf") #c('text/plain', 'msp')
                        ),
                        p("Optional: choose a Sirius annotation file (.tsv)"),
                        fileInput(
@@ -248,6 +251,7 @@ navbarPage(
                          label = NULL,
                          accept = c('.tsv', '.txt')
                        ),
+                       #TODO add conditional to only show when file exists
                        p("Type and level of annotations:"),
                        radioButtons("siriusFileColumnName", label = NULL,
                                     choices = c("ClassyFire superclass", "ClassyFire class", "ClassyFire subclass", 
@@ -318,6 +322,19 @@ navbarPage(
                          column(width = 6
                                 
                          )##column
+                       )##row
+                     ),## conditional
+                     conditionalPanel(
+                       condition = 'input.fileInputSelection == "Galaxy History"',
+                       h4("Input from Galaxy"),
+                       helpText(
+                         "The data from Galaxy."
+                       ),
+                       fluidRow(
+                         column(width = 6,
+                                bsTooltip(id = "loadGalaxyData", title = "Press to load the example data set", placement = "bottom", trigger = "hover"),
+                                actionButton(inputId = "loadGalaxyData", label = "Load Galaxy data", class="btn-success", width = "100%")
+                         ),##column
                        )##row
                      )## conditional
                    ),##well
@@ -752,7 +769,7 @@ navbarPage(
                              # parameters only implemented for given methods
                              condition = "['Cosine', 'Cosine (with NL)', 'Modified Cosine', 'Modified Cosine (with NL)'].includes(input.hcaDistanceFunction)",
                              checkboxInput(inputId = "hca_removePrecursorIon", label = "Remove precursor fragment", value = TRUE),
-                             textInput(inputId = "hca_minNbFrag", placeholder = '5', label = "Minumum Nb. fragments")
+                             textInput(inputId = "hca_minNbFrag", value = 5, label = "Minumum Nb. fragments", )
                            )
                            #bsTooltip(id = "hcaClusterMethod", title = "The method used for clustering", placement = "bottom", trigger = "hover"),
                            #selectInput(multiple = FALSE, inputId = "hcaClusterMethod", label = "Cluster method", selected = "ward.D", choices = c(
@@ -1164,12 +1181,24 @@ navbarPage(
                                     tags$style(type='text/css', "#downloadReport { width:100%}")
                                 )
                          ),##column
-                         column(width = 6, style="width:50%",
-                                div(style="float:right;width:100%"
-                                    ## nothing here
-                                )
-                         )##column
-                       )##row
+                         if (isGalaxyIE) { 
+                           column(width = 6, style="width:50%",
+                                  div(style="float:left;width:100%",
+                                      bsTooltip(id = "prepareAllPrecursors4Galaxy", 
+                                                title = "Send project file to Galaxy", 
+                                                placement = "bottom", trigger = "hover"),
+                                      actionButton("prepareAllPrecursors4Galaxy", "Galaxy export", icon = icon("file-export", lib = "font-awesome"), style="width:100%"),
+                                      tags$style(type='text/css', "#downloadAllPrecursors { width:100%}")
+                                  )
+                           ) #column
+                         } else {
+                           column(width = 6, style="width:50%",
+                                  div(style="float:right;width:100%"
+                                      ## nothing here
+                                  )
+                           )##column
+                         }
+                     )##row
                      )##well
                    ),## conditional panel
                    conditionalPanel(

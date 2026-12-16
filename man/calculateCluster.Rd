@@ -13,19 +13,6 @@ calculateCluster(
   progress = FALSE
 )
 }
-\arguments{
-\item{dataList}{}
-
-\item{filterObj}{}
-
-\item{distanceMatrix}{}
-
-\item{method}{}
-
-\item{distanceMeasure}{}
-
-\item{progress}{}
-}
 \value{
 clusterDataList object
 }

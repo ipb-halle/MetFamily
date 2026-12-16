@@ -15,23 +15,6 @@ calcPlotHeatmap(
   xInterval = NULL
 )
 }
-\arguments{
-\item{dataList}{}
-
-\item{filterObj}{}
-
-\item{clusterDataList}{}
-
-\item{selectedTreeNodeSet}{}
-
-\item{frameColor}{}
-
-\item{heatmapContent}{}
-
-\item{heatmapOrdering}{}
-
-\item{xInterval}{}
-}
 \value{
 ?
 }
