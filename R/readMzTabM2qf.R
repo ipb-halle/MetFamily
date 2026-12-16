@@ -59,6 +59,11 @@ readMzTabM2qf <- function(file) {
   mz_se <- RmzTabM::makeSummarizedExperimentFromMzTabM(mztab0)
   col_data0 <- SummarizedExperiment::colData(mz_se)
   
+  # RmzTabM sorts assays by their id as string ("assay[1]", "assay[10]", ...),
+  # which depends on the locale. Order numerically by assay index instead.
+  assay_idx <- function(x) as.integer(gsub("\\D", "", x))
+  col_data0 <- col_data0[order(assay_idx(col_data0$id)), ]
+  
   # Only consider first sample class
   # retrieve sample class name from metadata
   metadat <- RmzTabM::mtd(mztab0)
@@ -123,11 +128,10 @@ readMzTabM2qf <- function(file) {
   
   
   ## intensity matrix
-  assay_colnames <- colnames(feat_tab0) %>% 
-    .[stringr::str_starts(., "abundance_assay\\[")]
-  counts <- feat_tab0[, assay_colnames]
+  # select abundance columns by assay index, in the same order as col_data
+  counts <- feat_tab0[, paste0("abundance_assay[", assay_idx(col_data0$id), "]")]
   
-  # null becomes NA (and then replaced with 0)
+  # null becomes NA and then replaced with 0
   counts[counts == "null"] <- NA
   class(counts) <- "numeric"
   counts[is.na(counts)] <- 0

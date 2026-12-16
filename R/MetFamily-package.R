@@ -60,6 +60,7 @@
 #' @importFrom SummarizedExperiment rowData
 #' @importFrom SummarizedExperiment rowData<-
 #' @importFrom utils flush.console
+#' @importFrom utils packageVersion
 #' @importFrom utils read.delim
 #' @importFrom utils read.table
 ## usethis namespace: end

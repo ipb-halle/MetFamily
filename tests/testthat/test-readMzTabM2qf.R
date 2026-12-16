@@ -20,10 +20,21 @@ test_that("dimensions are features x samples", {
   expect_equal(nrow(SummarizedExperiment::colData(qf)), 53L)
 })
 
-test_that("column names are sample names", {
+test_that("column names are sample names in assay order", {
   expect_equal(colnames(se)[1:3],
-               c("BAL037_C_10-min_A", "BAL037_C_48-hr_A", "BAL037_C_48-hr_B"))
+               c("BAL037_C_10-min_A", "BAL037_C_10-min_B", "BAL037_C_10-min_C"))
   expect_equal(colnames(se), rownames(SummarizedExperiment::colData(se)))
+})
+
+test_that("sample order does not depend on the collation locale", {
+  old <- Sys.getlocale("LC_COLLATE")
+  on.exit(Sys.setlocale("LC_COLLATE", old))
+  Sys.setlocale("LC_COLLATE", "C")
+  qf_c <- readMzTabM2qf(fx_small)
+  expect_equal(colnames(qf_c[[1]]), colnames(se))
+  expect_equal(SummarizedExperiment::assay(qf_c[[1]]),
+               SummarizedExperiment::assay(se))
+  expect_equal(qf_c$Class, qf$Class)
 })
 
 test_that("counts are numeric, without NA, and values match the file", {
