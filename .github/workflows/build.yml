@@ -198,6 +198,8 @@ jobs:
       - name: Run CMD check
         env:
           _R_CHECK_CRAN_INCOMING_: false
+          # RmzTabM is optional and unavailable for R 4.3 / Bioconductor 3.18.
+          _R_CHECK_FORCE_SUGGESTS_: ${{ matrix.config.r != '4.3' }}
         run: |
           rcmdcheck::rcmdcheck(
               args = c("--no-build-vignettes", "--no-manual", "--timings"),
