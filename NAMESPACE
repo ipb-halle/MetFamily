@@ -72,6 +72,7 @@ export(projectFromFiles)
 export(readMSDial)
 export(readMZmine)
 export(readMetaboscape)
+export(readMzTabM2qf)
 export(readProjectData)
 export(readProjectFile)
 export(runMetFamily)
@@ -81,68 +82,93 @@ export(sparseMatrixToString)
 export(writeProjectFile)
 import(shiny)
 importFrom(Matrix,sparseMatrix)
-importFrom(QFeatures,QFeatures)
-importFrom(QFeatures,ncols)
+importFrom(QFeatures,
+  QFeatures,
+  ncols
+)
 importFrom(S4Vectors,DataFrame)
-importFrom(SummarizedExperiment,"rowData<-")
-importFrom(SummarizedExperiment,SummarizedExperiment)
-importFrom(SummarizedExperiment,assay)
-importFrom(SummarizedExperiment,colData)
-importFrom(SummarizedExperiment,rowData)
+importFrom(SummarizedExperiment,
+  "rowData<-",
+  SummarizedExperiment,
+  assay,
+  colData,
+  rowData
+)
 importFrom(clue,solve_LSAP)
 importFrom(future,plan)
-importFrom(grDevices,as.raster)
-importFrom(grDevices,colorRampPalette)
-importFrom(grDevices,rainbow)
-importFrom(grDevices,rgb)
-importFrom(graphics,axis)
-importFrom(graphics,mtext)
-importFrom(graphics,par)
-importFrom(graphics,plot.new)
-importFrom(graphics,plot.window)
-importFrom(graphics,points)
-importFrom(graphics,rasterImage)
-importFrom(graphics,rect)
-importFrom(graphics,segments)
-importFrom(graphics,title)
+importFrom(grDevices,
+  as.raster,
+  colorRampPalette,
+  rainbow,
+  rgb
+)
+importFrom(graphics,
+  axis,
+  mtext,
+  par,
+  plot.new,
+  plot.window,
+  points,
+  rasterImage,
+  rect,
+  segments,
+  title
+)
 importFrom(magrittr,"%>%")
-importFrom(methods,as)
-importFrom(methods,is)
+importFrom(methods,
+  as,
+  is
+)
 importFrom(openxlsx2,read_xlsx)
-importFrom(plotly,add_trace)
-importFrom(plotly,layout)
-importFrom(plotly,plot_ly)
+importFrom(plotly,
+  add_trace,
+  layout,
+  plot_ly
+)
 importFrom(promises,future_promise)
-importFrom(purrr,map)
-importFrom(purrr,map_dbl)
-importFrom(purrr,set_names)
+importFrom(purrr,
+  map,
+  map_dbl,
+  set_names
+)
 importFrom(readr,read_tsv)
 importFrom(shiny,ExtendedTask)
 importFrom(shinyBS,bsTooltip)
-importFrom(shinybusy,remove_modal_spinner)
-importFrom(shinybusy,show_modal_spinner)
-importFrom(shinyjs,disable)
-importFrom(shinyjs,enable)
-importFrom(stats,as.dendrogram)
-importFrom(stats,cor)
-importFrom(stats,dendrapply)
-importFrom(stats,dist)
-importFrom(stats,hclust)
-importFrom(stats,is.leaf)
-importFrom(stats,median)
-importFrom(stats,na.omit)
-importFrom(stats,predict)
-importFrom(stats,sd)
-importFrom(stringr,str_count)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_equal)
-importFrom(stringr,str_extract)
-importFrom(stringr,str_remove)
-importFrom(stringr,str_replace_all)
-importFrom(stringr,str_split)
-importFrom(stringr,str_squish)
-importFrom(stringr,str_to_lower)
-importFrom(stringr,str_trim)
-importFrom(utils,flush.console)
-importFrom(utils,read.delim)
-importFrom(utils,read.table)
+importFrom(shinybusy,
+  remove_modal_spinner,
+  show_modal_spinner
+)
+importFrom(shinyjs,
+  disable,
+  enable
+)
+importFrom(stats,
+  as.dendrogram,
+  cor,
+  dendrapply,
+  dist,
+  hclust,
+  is.leaf,
+  median,
+  na.omit,
+  predict,
+  sd
+)
+importFrom(stringr,
+  str_count,
+  str_detect,
+  str_equal,
+  str_extract,
+  str_remove,
+  str_replace_all,
+  str_split,
+  str_squish,
+  str_to_lower,
+  str_trim
+)
+importFrom(utils,
+  flush.console,
+  packageVersion,
+  read.delim,
+  read.table
+)

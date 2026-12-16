@@ -1,0 +1,536 @@
+MTD	mzTab-version	2.1.0-M
+MTD	mzTab-ID	MTBLS3109
+MTD	mzTab-profile	M+S
+MTD	title	The Arabidopsis Concert of Metabolic Acclimation to High Light Stress
+MTD	description	<p>In plants, exposure to high light irradiation induces various stress responses, which entail complex metabolic rearrangements. To explore these dynamics, we conducted time-course experiments spanning 2 minutes to 72 hours with Arabidopsis thaliana under high and control light. Comparative metabolomics, transcriptomics, redox proteomics, and stable isotope labelling on leaf rosettes identified a series of synchronous and successive responses that provide a deeper insight into well-orchestrated mechanisms contributing to high light acclimation. We observed transient transcriptome downregulation related to light harvesting and electron flow before the profound remodeling of the photosynthetic apparatus. Throughout the entire time course, redox homeostasis is tightly balanced between downregulation of production and enhanced transformation of NADPH accompanied by redistribution of reducing equivalents across several subcellular compartments. In both light conditions, C4 acids such as malate and fumarate are produced via anaplerosis. Their accumulation in vacuoles surpasses plastidic levels and intensifies notably under high light. In parallel, citrate synthesis from pyruvate is significantly hindered diurnally. Isotopic labeling in 2-oxoglutarate and glutamate suggests a moderate de novo synthesis of C5 acids from a vacuolar citrate reservoir during the light phase while they are largely renewed during the night. In the absence of a diurnal clockwise flow through the TCA cycle, increased oxidation of photorespiratory glycine takes over as a source of reductants to fuel mitochondrial ATP production. These findings, along with previous research, contribute to a model integrating redox balance and linking increased carbon assimilation and nitrogen metabolism, especially in the context of an incomplete TCA cycle.</p>
+MTD	instrument[1]-name	[MS, MS:1000031, instrument model, AB SCIEX TripleTOF 5600]
+MTD	instrument[1]-source	[MS, MS:1000073, electrospray ionization, ]
+MTD	instrument[1]-analyzer[1]	[MS, MS:1000443, mass analyzer type, quadrupole time-of-flight]
+MTD	instrument[1]-detector	[MS, MS:1000026, detector type, ]
+MTD	software[1]	[,, mtbls2mztabm, 0.99.1]
+MTD	software[2]	[,, RmzTabM, 0.99.4]
+MTD	publication[1]	doi:10.1101/2023.02.14.528433
+MTD	uri[1]	https://www.ebi.ac.uk/metabolights/MTBLS3109
+MTD	quantification_method	[MS, MS:1001834, LC-MS label-free quantitation analysis, ]
+MTD	sample[1]	BAL037_C_10-min_A
+MTD	sample[1]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[1]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[10]	BAL037_C_48-hr_A
+MTD	sample[10]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[10]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[11]	BAL037_C_48-hr_B
+MTD	sample[11]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[11]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[12]	BAL037_C_48-hr_C
+MTD	sample[12]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[12]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[13]	BAL037_C_2-min_A
+MTD	sample[13]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[13]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[14]	BAL037_C_2-min_B
+MTD	sample[14]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[14]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[15]	BAL037_C_2-min_C
+MTD	sample[15]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[15]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[16]	BAL037_C_30-min_A
+MTD	sample[16]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[16]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[17]	BAL037_C_30-min_B
+MTD	sample[17]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[17]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[18]	BAL037_C_30-min_C
+MTD	sample[18]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[18]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[19]	BAL037_C_72-hr_A
+MTD	sample[19]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[19]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[2]	BAL037_C_10-min_B
+MTD	sample[2]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[2]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[20]	BAL037_C_72-hr_B
+MTD	sample[20]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[20]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[21]	BAL037_C_72-hr_C
+MTD	sample[21]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[21]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[22]	BAL037_C_96-hr_A
+MTD	sample[22]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[22]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[23]	BAL037_C_96-hr_B
+MTD	sample[23]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[23]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[24]	BAL037_C_96-hr_C
+MTD	sample[24]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[24]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[25]	BAL037_C_1-hr_A
+MTD	sample[25]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[25]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[26]	BAL037_C_1-hr_B
+MTD	sample[26]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[26]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[27]	BAL037_C_1-hr_C
+MTD	sample[27]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[27]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[28]	BAL037_HBR_10-min_A
+MTD	sample[28]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[28]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[29]	BAL037_HBR_10-min_B
+MTD	sample[29]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[29]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[3]	BAL037_C_10-min_C
+MTD	sample[3]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[3]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[30]	BAL037_HBR_10-min_C
+MTD	sample[30]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[30]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[31]	BAL037_HBR_3-hr_A
+MTD	sample[31]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[31]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[32]	BAL037_HBR_3-hr_B
+MTD	sample[32]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[32]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[33]	BAL037_HBR_3-hr_C
+MTD	sample[33]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[33]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[34]	BAL037_HBR_24-hr_A
+MTD	sample[34]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[34]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[35]	BAL037_HBR_24-hr_B
+MTD	sample[35]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[35]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[36]	BAL037_HBR_24-hr_C
+MTD	sample[36]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[36]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[37]	BAL037_HBR_48-hr_A
+MTD	sample[37]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[37]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[38]	BAL037_HBR_48-hr_B
+MTD	sample[38]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[38]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[39]	BAL037_HBR_48-hr_C
+MTD	sample[39]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[39]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[4]	BAL037_C_3-hr_A
+MTD	sample[4]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[4]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[40]	BAL037_HBR_2-min_A
+MTD	sample[40]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[40]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[41]	BAL037_HBR_2-min_B
+MTD	sample[41]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[41]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[42]	BAL037_HBR_2-min_C
+MTD	sample[42]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[42]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[43]	BAL037_HBR_30-min_A
+MTD	sample[43]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[43]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[44]	BAL037_HBR_30-min_B
+MTD	sample[44]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[44]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[45]	BAL037_HBR_30-min_C
+MTD	sample[45]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[45]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[46]	BAL037_HBR_72-hr_A
+MTD	sample[46]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[46]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[47]	BAL037_HBR_72-hr_B
+MTD	sample[47]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[47]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[48]	BAL037_HBR_72-hr_C
+MTD	sample[48]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[48]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[49]	BAL037_HBR_96-hr_A
+MTD	sample[49]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[49]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[5]	BAL037_C_3-hr_B
+MTD	sample[5]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[5]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[50]	BAL037_HBR_96-hr_C
+MTD	sample[50]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[50]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[51]	BAL037_HBR_1-hr_A
+MTD	sample[51]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[51]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[52]	BAL037_HBR_1-hr_B
+MTD	sample[52]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[52]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[53]	BAL037_HBR_1-hr_C
+MTD	sample[53]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[53]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[6]	BAL037_C_3-hr_C
+MTD	sample[6]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[6]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[7]	BAL037_C_24-hr_A
+MTD	sample[7]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[7]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[8]	BAL037_C_24-hr_B
+MTD	sample[8]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[8]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	sample[9]	BAL037_C_24-hr_C
+MTD	sample[9]-species[1]	[NCBITaxon, NCBITaxon:3702, Arabidopsis thaliana, ]
+MTD	sample[9]-tissue[1]	[BTO, BTO:0001201, rosette, ]
+MTD	ms_run[1]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-10min-A.mzML
+MTD	ms_run[1]-instrument_ref	instrument[1]
+MTD	ms_run[1]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[2]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-10min-B.mzML
+MTD	ms_run[2]-instrument_ref	instrument[1]
+MTD	ms_run[2]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[3]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-10min-C.mzML
+MTD	ms_run[3]-instrument_ref	instrument[1]
+MTD	ms_run[3]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[4]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-180min-A.mzML
+MTD	ms_run[4]-instrument_ref	instrument[1]
+MTD	ms_run[4]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[5]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-180min-B.mzML
+MTD	ms_run[5]-instrument_ref	instrument[1]
+MTD	ms_run[5]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[6]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-180min-C.mzML
+MTD	ms_run[6]-instrument_ref	instrument[1]
+MTD	ms_run[6]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[7]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-1d-A.mzML
+MTD	ms_run[7]-instrument_ref	instrument[1]
+MTD	ms_run[7]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[8]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-1d-B.mzML
+MTD	ms_run[8]-instrument_ref	instrument[1]
+MTD	ms_run[8]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[9]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-1d-C.mzML
+MTD	ms_run[9]-instrument_ref	instrument[1]
+MTD	ms_run[9]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[10]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2d-A.mzML
+MTD	ms_run[10]-instrument_ref	instrument[1]
+MTD	ms_run[10]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[11]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2d-B.mzML
+MTD	ms_run[11]-instrument_ref	instrument[1]
+MTD	ms_run[11]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[12]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2d-C.mzML
+MTD	ms_run[12]-instrument_ref	instrument[1]
+MTD	ms_run[12]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[13]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2min-A.mzML
+MTD	ms_run[13]-instrument_ref	instrument[1]
+MTD	ms_run[13]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[14]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2min-B.mzML
+MTD	ms_run[14]-instrument_ref	instrument[1]
+MTD	ms_run[14]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[15]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2min-C.mzML
+MTD	ms_run[15]-instrument_ref	instrument[1]
+MTD	ms_run[15]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[16]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-30min-A.mzML
+MTD	ms_run[16]-instrument_ref	instrument[1]
+MTD	ms_run[16]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[17]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-30min-B.mzML
+MTD	ms_run[17]-instrument_ref	instrument[1]
+MTD	ms_run[17]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[18]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-30min-C.mzML
+MTD	ms_run[18]-instrument_ref	instrument[1]
+MTD	ms_run[18]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[19]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-3d-A.mzML
+MTD	ms_run[19]-instrument_ref	instrument[1]
+MTD	ms_run[19]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[20]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-3d-B.mzML
+MTD	ms_run[20]-instrument_ref	instrument[1]
+MTD	ms_run[20]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[21]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-3d-C.mzML
+MTD	ms_run[21]-instrument_ref	instrument[1]
+MTD	ms_run[21]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[22]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-4d-A.mzML
+MTD	ms_run[22]-instrument_ref	instrument[1]
+MTD	ms_run[22]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[23]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-4d-B.mzML
+MTD	ms_run[23]-instrument_ref	instrument[1]
+MTD	ms_run[23]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[24]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-4d-C.mzML
+MTD	ms_run[24]-instrument_ref	instrument[1]
+MTD	ms_run[24]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[25]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-60min-A.mzML
+MTD	ms_run[25]-instrument_ref	instrument[1]
+MTD	ms_run[25]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[26]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-60min-B.mzML
+MTD	ms_run[26]-instrument_ref	instrument[1]
+MTD	ms_run[26]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[27]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-60min-C.mzML
+MTD	ms_run[27]-instrument_ref	instrument[1]
+MTD	ms_run[27]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[28]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-10min-A.mzML
+MTD	ms_run[28]-instrument_ref	instrument[1]
+MTD	ms_run[28]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[29]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-10min-B.mzML
+MTD	ms_run[29]-instrument_ref	instrument[1]
+MTD	ms_run[29]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[30]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-10min-C.mzML
+MTD	ms_run[30]-instrument_ref	instrument[1]
+MTD	ms_run[30]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[31]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-180min-A.mzML
+MTD	ms_run[31]-instrument_ref	instrument[1]
+MTD	ms_run[31]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[32]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-180min-B.mzML
+MTD	ms_run[32]-instrument_ref	instrument[1]
+MTD	ms_run[32]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[33]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-180min-C.mzML
+MTD	ms_run[33]-instrument_ref	instrument[1]
+MTD	ms_run[33]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[34]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-1d-A.mzML
+MTD	ms_run[34]-instrument_ref	instrument[1]
+MTD	ms_run[34]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[35]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-1d-B.mzML
+MTD	ms_run[35]-instrument_ref	instrument[1]
+MTD	ms_run[35]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[36]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-1d-C.mzML
+MTD	ms_run[36]-instrument_ref	instrument[1]
+MTD	ms_run[36]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[37]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2d-A.mzML
+MTD	ms_run[37]-instrument_ref	instrument[1]
+MTD	ms_run[37]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[38]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2d-B.mzML
+MTD	ms_run[38]-instrument_ref	instrument[1]
+MTD	ms_run[38]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[39]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2d-C.mzML
+MTD	ms_run[39]-instrument_ref	instrument[1]
+MTD	ms_run[39]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[40]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2min-A.mzML
+MTD	ms_run[40]-instrument_ref	instrument[1]
+MTD	ms_run[40]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[41]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2min-B.mzML
+MTD	ms_run[41]-instrument_ref	instrument[1]
+MTD	ms_run[41]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[42]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2min-C.mzML
+MTD	ms_run[42]-instrument_ref	instrument[1]
+MTD	ms_run[42]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[43]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-30min-A.mzML
+MTD	ms_run[43]-instrument_ref	instrument[1]
+MTD	ms_run[43]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[44]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-30min-B.mzML
+MTD	ms_run[44]-instrument_ref	instrument[1]
+MTD	ms_run[44]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[45]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-30min-C.mzML
+MTD	ms_run[45]-instrument_ref	instrument[1]
+MTD	ms_run[45]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[46]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-3d-A.mzML
+MTD	ms_run[46]-instrument_ref	instrument[1]
+MTD	ms_run[46]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[47]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-3d-B.mzML
+MTD	ms_run[47]-instrument_ref	instrument[1]
+MTD	ms_run[47]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[48]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-3d-C.mzML
+MTD	ms_run[48]-instrument_ref	instrument[1]
+MTD	ms_run[48]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[49]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-4d-A.mzML
+MTD	ms_run[49]-instrument_ref	instrument[1]
+MTD	ms_run[49]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[50]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-4d-C.mzML
+MTD	ms_run[50]-instrument_ref	instrument[1]
+MTD	ms_run[50]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[51]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-60min-A.mzML
+MTD	ms_run[51]-instrument_ref	instrument[1]
+MTD	ms_run[51]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[52]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-60min-B.mzML
+MTD	ms_run[52]-instrument_ref	instrument[1]
+MTD	ms_run[52]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	ms_run[53]-location	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-60min-C.mzML
+MTD	ms_run[53]-instrument_ref	instrument[1]
+MTD	ms_run[53]-scan_polarity[1]	[MS, MS:1000129, negative scan, ]
+MTD	assay[1]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-10min-A.mzML
+MTD	assay[1]-sample_ref	sample[1]
+MTD	assay[1]-ms_run_ref	ms_run[1]
+MTD	assay[10]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2d-A.mzML
+MTD	assay[10]-sample_ref	sample[10]
+MTD	assay[10]-ms_run_ref	ms_run[10]
+MTD	assay[11]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2d-B.mzML
+MTD	assay[11]-sample_ref	sample[11]
+MTD	assay[11]-ms_run_ref	ms_run[11]
+MTD	assay[12]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2d-C.mzML
+MTD	assay[12]-sample_ref	sample[12]
+MTD	assay[12]-ms_run_ref	ms_run[12]
+MTD	assay[13]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2min-A.mzML
+MTD	assay[13]-sample_ref	sample[13]
+MTD	assay[13]-ms_run_ref	ms_run[13]
+MTD	assay[14]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2min-B.mzML
+MTD	assay[14]-sample_ref	sample[14]
+MTD	assay[14]-ms_run_ref	ms_run[14]
+MTD	assay[15]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-2min-C.mzML
+MTD	assay[15]-sample_ref	sample[15]
+MTD	assay[15]-ms_run_ref	ms_run[15]
+MTD	assay[16]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-30min-A.mzML
+MTD	assay[16]-sample_ref	sample[16]
+MTD	assay[16]-ms_run_ref	ms_run[16]
+MTD	assay[17]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-30min-B.mzML
+MTD	assay[17]-sample_ref	sample[17]
+MTD	assay[17]-ms_run_ref	ms_run[17]
+MTD	assay[18]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-30min-C.mzML
+MTD	assay[18]-sample_ref	sample[18]
+MTD	assay[18]-ms_run_ref	ms_run[18]
+MTD	assay[19]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-3d-A.mzML
+MTD	assay[19]-sample_ref	sample[19]
+MTD	assay[19]-ms_run_ref	ms_run[19]
+MTD	assay[2]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-10min-B.mzML
+MTD	assay[2]-sample_ref	sample[2]
+MTD	assay[2]-ms_run_ref	ms_run[2]
+MTD	assay[20]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-3d-B.mzML
+MTD	assay[20]-sample_ref	sample[20]
+MTD	assay[20]-ms_run_ref	ms_run[20]
+MTD	assay[21]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-3d-C.mzML
+MTD	assay[21]-sample_ref	sample[21]
+MTD	assay[21]-ms_run_ref	ms_run[21]
+MTD	assay[22]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-4d-A.mzML
+MTD	assay[22]-sample_ref	sample[22]
+MTD	assay[22]-ms_run_ref	ms_run[22]
+MTD	assay[23]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-4d-B.mzML
+MTD	assay[23]-sample_ref	sample[23]
+MTD	assay[23]-ms_run_ref	ms_run[23]
+MTD	assay[24]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-4d-C.mzML
+MTD	assay[24]-sample_ref	sample[24]
+MTD	assay[24]-ms_run_ref	ms_run[24]
+MTD	assay[25]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-60min-A.mzML
+MTD	assay[25]-sample_ref	sample[25]
+MTD	assay[25]-ms_run_ref	ms_run[25]
+MTD	assay[26]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-60min-B.mzML
+MTD	assay[26]-sample_ref	sample[26]
+MTD	assay[26]-ms_run_ref	ms_run[26]
+MTD	assay[27]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-60min-C.mzML
+MTD	assay[27]-sample_ref	sample[27]
+MTD	assay[27]-ms_run_ref	ms_run[27]
+MTD	assay[28]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-10min-A.mzML
+MTD	assay[28]-sample_ref	sample[28]
+MTD	assay[28]-ms_run_ref	ms_run[28]
+MTD	assay[29]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-10min-B.mzML
+MTD	assay[29]-sample_ref	sample[29]
+MTD	assay[29]-ms_run_ref	ms_run[29]
+MTD	assay[3]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-10min-C.mzML
+MTD	assay[3]-sample_ref	sample[3]
+MTD	assay[3]-ms_run_ref	ms_run[3]
+MTD	assay[30]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-10min-C.mzML
+MTD	assay[30]-sample_ref	sample[30]
+MTD	assay[30]-ms_run_ref	ms_run[30]
+MTD	assay[31]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-180min-A.mzML
+MTD	assay[31]-sample_ref	sample[31]
+MTD	assay[31]-ms_run_ref	ms_run[31]
+MTD	assay[32]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-180min-B.mzML
+MTD	assay[32]-sample_ref	sample[32]
+MTD	assay[32]-ms_run_ref	ms_run[32]
+MTD	assay[33]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-180min-C.mzML
+MTD	assay[33]-sample_ref	sample[33]
+MTD	assay[33]-ms_run_ref	ms_run[33]
+MTD	assay[34]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-1d-A.mzML
+MTD	assay[34]-sample_ref	sample[34]
+MTD	assay[34]-ms_run_ref	ms_run[34]
+MTD	assay[35]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-1d-B.mzML
+MTD	assay[35]-sample_ref	sample[35]
+MTD	assay[35]-ms_run_ref	ms_run[35]
+MTD	assay[36]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-1d-C.mzML
+MTD	assay[36]-sample_ref	sample[36]
+MTD	assay[36]-ms_run_ref	ms_run[36]
+MTD	assay[37]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2d-A.mzML
+MTD	assay[37]-sample_ref	sample[37]
+MTD	assay[37]-ms_run_ref	ms_run[37]
+MTD	assay[38]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2d-B.mzML
+MTD	assay[38]-sample_ref	sample[38]
+MTD	assay[38]-ms_run_ref	ms_run[38]
+MTD	assay[39]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2d-C.mzML
+MTD	assay[39]-sample_ref	sample[39]
+MTD	assay[39]-ms_run_ref	ms_run[39]
+MTD	assay[4]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-180min-A.mzML
+MTD	assay[4]-sample_ref	sample[4]
+MTD	assay[4]-ms_run_ref	ms_run[4]
+MTD	assay[40]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2min-A.mzML
+MTD	assay[40]-sample_ref	sample[40]
+MTD	assay[40]-ms_run_ref	ms_run[40]
+MTD	assay[41]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2min-B.mzML
+MTD	assay[41]-sample_ref	sample[41]
+MTD	assay[41]-ms_run_ref	ms_run[41]
+MTD	assay[42]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-2min-C.mzML
+MTD	assay[42]-sample_ref	sample[42]
+MTD	assay[42]-ms_run_ref	ms_run[42]
+MTD	assay[43]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-30min-A.mzML
+MTD	assay[43]-sample_ref	sample[43]
+MTD	assay[43]-ms_run_ref	ms_run[43]
+MTD	assay[44]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-30min-B.mzML
+MTD	assay[44]-sample_ref	sample[44]
+MTD	assay[44]-ms_run_ref	ms_run[44]
+MTD	assay[45]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-30min-C.mzML
+MTD	assay[45]-sample_ref	sample[45]
+MTD	assay[45]-ms_run_ref	ms_run[45]
+MTD	assay[46]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-3d-A.mzML
+MTD	assay[46]-sample_ref	sample[46]
+MTD	assay[46]-ms_run_ref	ms_run[46]
+MTD	assay[47]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-3d-B.mzML
+MTD	assay[47]-sample_ref	sample[47]
+MTD	assay[47]-ms_run_ref	ms_run[47]
+MTD	assay[48]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-3d-C.mzML
+MTD	assay[48]-sample_ref	sample[48]
+MTD	assay[48]-ms_run_ref	ms_run[48]
+MTD	assay[49]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-4d-A.mzML
+MTD	assay[49]-sample_ref	sample[49]
+MTD	assay[49]-ms_run_ref	ms_run[49]
+MTD	assay[5]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-180min-B.mzML
+MTD	assay[5]-sample_ref	sample[5]
+MTD	assay[5]-ms_run_ref	ms_run[5]
+MTD	assay[50]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-4d-C.mzML
+MTD	assay[50]-sample_ref	sample[50]
+MTD	assay[50]-ms_run_ref	ms_run[50]
+MTD	assay[51]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-60min-A.mzML
+MTD	assay[51]-sample_ref	sample[51]
+MTD	assay[51]-ms_run_ref	ms_run[51]
+MTD	assay[52]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-60min-B.mzML
+MTD	assay[52]-sample_ref	sample[52]
+MTD	assay[52]-ms_run_ref	ms_run[52]
+MTD	assay[53]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_HBR-60min-C.mzML
+MTD	assay[53]-sample_ref	sample[53]
+MTD	assay[53]-ms_run_ref	ms_run[53]
+MTD	assay[6]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-180min-C.mzML
+MTD	assay[6]-sample_ref	sample[6]
+MTD	assay[6]-ms_run_ref	ms_run[6]
+MTD	assay[7]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-1d-A.mzML
+MTD	assay[7]-sample_ref	sample[7]
+MTD	assay[7]-ms_run_ref	ms_run[7]
+MTD	assay[8]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-1d-B.mzML
+MTD	assay[8]-sample_ref	sample[8]
+MTD	assay[8]-ms_run_ref	ms_run[8]
+MTD	assay[9]	FILES/DERIVED_FILES/NEG_RP_Semipolar_LC-MS_Method3A/BAL037_SMneg_C-1d-C.mzML
+MTD	assay[9]-sample_ref	sample[9]
+MTD	assay[9]-ms_run_ref	ms_run[9]
+MTD	study_variable_group[1]	[,,Light exposure,]
+MTD	study_variable_group[1]-description	Study factor Light exposure (light exposure)
+MTD	study_variable_group[1]-type	[STATO, STATO:0000252, categorical variable, ]
+MTD	study_variable_group[1]-datatype	xsd:string
+MTD	study_variable_group[1]-study_variable_refs	study_variable[1]|study_variable[2]
+MTD	study_variable[1]	130
+MTD	study_variable[1]-assay_refs	assay[1]|assay[2]|assay[3]|assay[4]|assay[5]|assay[6]|assay[7]|assay[8]|assay[9]|assay[10]|assay[11]|assay[12]|assay[13]|assay[14]|assay[15]|assay[16]|assay[17]|assay[18]|assay[19]|assay[20]|assay[21]|assay[22]|assay[23]|assay[24]|assay[25]|assay[26]|assay[27]
+MTD	study_variable[1]-average_function	[MS, MS:1002962, mean, ]
+MTD	study_variable[1]-variation_function	[MS, MS:1002963, variation coefficient, ]
+MTD	study_variable[1]-description	Variable Light exposure, value 130
+MTD	study_variable[2]	1330
+MTD	study_variable[2]-assay_refs	assay[28]|assay[29]|assay[30]|assay[31]|assay[32]|assay[33]|assay[34]|assay[35]|assay[36]|assay[37]|assay[38]|assay[39]|assay[40]|assay[41]|assay[42]|assay[43]|assay[44]|assay[45]|assay[46]|assay[47]|assay[48]|assay[49]|assay[50]|assay[51]|assay[52]|assay[53]
+MTD	study_variable[2]-average_function	[MS, MS:1002962, mean, ]
+MTD	study_variable[2]-variation_function	[MS, MS:1002963, variation coefficient, ]
+MTD	study_variable[2]-description	Variable Light exposure, value 1330
+MTD	cv[1]-label	MS
+MTD	cv[1]-full_name	PSI-MS controlled vocabulary
+MTD	cv[1]-version	4.1.138
+MTD	cv[1]-uri	https://www.ebi.ac.uk/ols4/ontologies/ms
+MTD	cv[2]-label	PRIDE
+MTD	cv[2]-full_name	PRIDE PRoteomics IDEntifications (PRIDE) database controlled vocabulary
+MTD	cv[2]-version	16:10:2023 11:38
+MTD	cv[2]-uri	https://www.ebi.ac.uk/ols/ontologies/pride
+MTD	cv[3]-label	STATO
+MTD	cv[3]-full_name	General purpose STATistics Ontology
+MTD	cv[3]-version	2026-04-20
+MTD	cv[3]-uri	https://www.ebi.ac.uk/ols4/ontologies/stato
+MTD	database[1]	[MIRIAM, MIR:00000002, ChEBI, ]
+MTD	database[1]-prefix	CHEBI
+MTD	database[1]-version	unknown
+MTD	database[1]-uri	https://www.ebi.ac.uk/chebi/
+MTD	small_molecule-quantification_unit	[PRIDE, PRIDE:0000330, Arbitrary quantification unit, ]
+MTD	small_molecule-identification_reliability	[MS, MS:1002896, compound identification confidence level, ]
+
+SMH	SML_ID	SMF_ID_REFS	database_identifier	chemical_formula	smiles	inchi	chemical_name	uri	theoretical_neutral_mass	adduct_ions	reliability	best_id_confidence_measure	best_id_confidence_value	abundance_assay[1]	abundance_assay[2]	abundance_assay[3]	abundance_assay[4]	abundance_assay[5]	abundance_assay[6]	abundance_assay[7]	abundance_assay[8]	abundance_assay[9]	abundance_assay[10]	abundance_assay[11]	abundance_assay[12]	abundance_assay[13]	abundance_assay[14]	abundance_assay[15]	abundance_assay[16]	abundance_assay[17]	abundance_assay[18]	abundance_assay[19]	abundance_assay[20]	abundance_assay[21]	abundance_assay[22]	abundance_assay[23]	abundance_assay[24]	abundance_assay[25]	abundance_assay[26]	abundance_assay[27]	abundance_assay[28]	abundance_assay[29]	abundance_assay[30]	abundance_assay[31]	abundance_assay[32]	abundance_assay[33]	abundance_assay[34]	abundance_assay[35]	abundance_assay[36]	abundance_assay[37]	abundance_assay[38]	abundance_assay[39]	abundance_assay[40]	abundance_assay[41]	abundance_assay[42]	abundance_assay[43]	abundance_assay[44]	abundance_assay[45]	abundance_assay[46]	abundance_assay[47]	abundance_assay[48]	abundance_assay[49]	abundance_assay[50]	abundance_assay[51]	abundance_assay[52]	abundance_assay[53]	abundance_study_variable[1]	abundance_study_variable[2]	abundance_variation_study_variable[1]	abundance_variation_study_variable[2]	opt_global_metabolite_identification	opt_global_retention_time	opt_global_mass_to_charge
+SML	1	null	CHEBI:566274	C3H4O2	O=CCC=O	InChI=1S/C3H4O2/c4-2-1-3-5/h2-3H,1H2	Malondialdehyde	null	null	null	4	null	null	1142	1698	1236	1693	941	1551	1057	1309	1293	1586	829	635	1328	1874	276	1448	985	1012	665	877	924	null	null	null	873	706	1014	1234	1158	1355	1320	771	840	1160	1097	928	1333	1463	1339	1886	1426	923	1192	1348	870	1287	818	1030	null	null	1004	1471	944	1123	1174.875	0.347881166089245	0.225980572676496	null	289.7708	71.01187
+SML	2	null	null	null	null	null	null	null	null	null	4	null	null	3299	3366	4159	3742	2719	4002	3577	2253	2672	3230	3515	3107	1515	1895	3792	3456	2634	4290	4479	2941	2682	null	null	null	2155	4144	3509	2880	4620	4018	3796	4070	3197	4022	3558	3446	4355	3793	4797	3536	3717	5481	4350	3056	3449	4518	4850	5489	null	null	4579	3910	3429	3213.875	4038.16666666667	0.243309466788495	0.173466270520301	null	358.9385	77.03782
+SML	3	null	CHEBI:32229	C5H9NO3S	CC(S)C(=O)NCC(O)=O	InChI=1S/C5H9NO3S/c1-3(10)5(9)6-2-4(7)8/h3,10H,2H2,1H3,(H,6,9)(H,7,8)	(2-Mercaptopropionylamino)acetic acid	null	null	null	4	null	null	1106	1299	1357	1040	1532	1727	1182	1734	1404	1949	896	1725	1410	899	1694	1410	1957	915	1784	2154	1374	null	null	null	1540	1370	2039	1411	1340	1213	1777	1468	987	1214	1345	939	1274	1151	1198	1475	1373	1481	1596	2012	1322	1255	1466	1756	null	null	1266	1451	965	1479.04166666667	1363.95833333333	0.246258979569618	0.186451525598699	null	1101.018	84.00909
+SML	4	null	null	null	null	null	null	null	null	null	4	null	null	16270	13797	12507	14996	13987	14616	14789	16003	13524	13756	12140	13390	13938	13490	14193	13958	15342	15229	14180	15048	13718	null	null	null	15075	16321	15473	14708	14467	15016	13972	11851	13023	11411	11716	12736	14698	12676	11873	11890	14171	14048	11783	12018	13174	13178	13159	11098	null	null	14023	14471	13116	14405.8333333333	13094.8333333333	0.0753933554671254	0.0911406215748021	null	1286.442	85.00367
+SML	5	null	CHEBI:16413	C4H6O2	OCC#CCO	InChI=1S/C4H6O2/c5-3-1-2-4-6/h5-6H,3-4H2	1,4-Butynediol	null	null	null	4	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	null	1087.082	85.00368
+SML	6	null	null	null	null	null	null	null	null	null	4	null	null	15701	13924	13119	15469	13013	12928	13100	14054	15041	13950	12285	14362	14231	12512	13681	12928	15808	13263	13391	14263	15595	null	null	null	13667	14127	12646	14495	15118	14174	14676	13251	12042	10583	10038	12736	13360	12990	11301	11728	13829	14144	12919	13210	13233	13191	12532	10651	null	null	12199	11796	14291	13877.4166666667	12853.625	0.0748898725102338	0.105539510133022	null	1300.251	85.00381
+SML	7	null	CHEBI:78320	C3H6O3	CC(O)C(O)=O	InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)	Lactic acid	null	null	null	4	null	null	1408	1844	1709	2001	1890	1815	2200	1853	1888	1977	1962	2307	1791	1617	1568	1648	1684	2073	2304	1853	2259	null	null	null	1907	1742	1894	1931	2693	2220	2419	1942	2301	2456	2610	2001	2612	2281	2414	2049	2377	2082	2608	2119	2304	2613	2430	2714	null	null	2050	1721	2593	1883.08333333333	2314.16666666667	0.122393412058069	0.119841231965918	null	1308.54	89.02251
+SML	8	null	CHEBI:26078	H3O4P	[H]OP(=O)(O[H])O[H]	InChI=1S/H3O4P/c1-5(2,3)4/h(H3,1,2,3,4)	Phosphoric acid	null	null	null	4	null	null	3233	3109	3218	2983	3042	3117	3002	2889	3053	2840	2897	2855	3003	3123	2906	2959	3159	3047	2916	2692	2991	null	null	null	3076	3136	3136	3009	2991	2986	2920	3016	2831	2962	2954	2528	2715	2506	2782	2885	3033	2806	3227	2975	2837	2883	2805	3023	null	null	2816	2809	3236	3015.91666666667	2897.29166666667	0.043377564181423	0.059802378853286	null	1309.598	96.95852
+SML	9	null	null	null	null	null	null	null	null	null	4	null	null	8570	6575	8301	10266	10527	9444	9590	10997	5749	7408	7411	7208	7133	6298	9348	10270	7444	12159	9185	9142	7832	null	null	null	9274	11928	8576	9833	10548	13282	11112	9181	10389	10052	11187	10641	12516	10374	8144	8851	9336	11304	8818	13694	9447	11067	11381	15737	null	null	9837	10704	10249	8776.45833333333	10736.8333333333	0.195671219783634	0.159222667995593	null	1134.079	99.92239
+SML	10	null	null	null	null	null	null	null	null	null	4	null	null	2792	2564	2320	2441	2591	2861	2708	2358	2347	2488	2550	2263	2601	2236	2313	2383	2502	2646	2496	2381	2429	null	null	null	2515	2693	2571	2596	2674	2717	2878	2401	2414	2186	2659	2928	2741	2547	2560	2348	2643	2789	2656	2359	2459	2852	2518	2851	null	null	2804	2446	2828	2502.04166666667	2618.91666666667	0.0656731245639248	0.0755974844470137	null	1302.914	99.92339

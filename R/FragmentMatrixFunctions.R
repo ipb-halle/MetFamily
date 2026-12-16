@@ -1072,26 +1072,37 @@ convertToProjectFile <- function(filePeakMatrixPath,
   rm(returnObj)
   
   filePeakMatrixQF <- if(is.null(filePeakMatrixPath)){
+
     NULL
     
   } else {
-    
-    # check if MS-Dial or MetaboScape file (based on first line)
-    line1 <- readLines(filePeakMatrixPath, n = 1)
 
+    # Check extension for mztab, otherwise check headers
+    if(tolower(tools::file_ext(filePeakMatrixPath)) == "mztab") {
+      print("Detected mztab format")
+      readMzTabM2qf(filePeakMatrixPath)
+
+  } else {
+    # check provider based on first line
+    line1 <- readLines(filePeakMatrixPath, n = 1)
+    
     if(stringr::str_starts(
       line1, 'id,mz,mz_range:min,mz_range:max,rt,rt_range:min,rt_range:max')) {
-      readMZmine(filePeakMatrixPath)
-      
-    } else if (stringr::str_starts(
-      line1, '\"FEATURE_ID\",\"RT\",\"PEPMASS\",\"CCS\"')) {
-      readMetaboscape(filePeakMatrixPath)
-      
-    } else if (stringr::str_starts(line1, '\t\t\t\t')) {
-      readMSDial(filePeakMatrixPath)
-      
-    } else {
-      stop("MS1 file format unclear")
+        print("Detected MZmine format")
+        readMZmine(filePeakMatrixPath)
+        
+      } else if (stringr::str_starts(
+        line1, '\"FEATURE_ID\",\"RT\",\"PEPMASS\",\"CCS\"')) {
+          print("Detected MetaboScape format")
+          readMetaboscape(filePeakMatrixPath)
+          
+      } else if (stringr::str_starts(line1, '\t\t\t\t')) {
+        print("Detected MS-Dial format")
+        readMSDial(filePeakMatrixPath)
+        
+      } else {
+        stop("MS1 file format unclear")
+      }
     }
   }
 

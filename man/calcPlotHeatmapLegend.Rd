@@ -6,9 +6,6 @@
 \usage{
 calcPlotHeatmapLegend(dataList)
 }
-\arguments{
-\item{dataList}{}
-}
 \value{
 ?
 }

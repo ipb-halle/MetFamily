@@ -42,6 +42,8 @@ use_import_from("readr", "read_tsv")
 use_import_from("tibble", c("tibble", "lst", "enframe", "deframe"))
 use_import_from("tidyr", c("nest", "unnest"))
 
+use_import_from("utils", "packageVersion")
+
 # -------------------------------------------------------------------------
 
 document()

@@ -228,16 +228,16 @@ navbarPage(
                          )
                        ),
                        h4("Data file input"),
-                       p("Please choose metabolite profile (MS1 intensity, .txt or .csv)"),
-                       bsTooltip(id = "ms1DataFile", title = "Press to choose a metabolite profile exported from MS-Dial (.txt) or MetaboScape (.csv)", placement = "bottom", trigger = "hover"),
-                       fileInput(
-                         multiple = FALSE,
-                         inputId = 'ms1DataFile', 
-                         label = NULL, #label = 'Choose fragment matrix file',
-                         accept = c('text/comma-separated-values', 'text/plain', 'text/tab-separated-values', ".csv")
-                       ),
+                       p("Please choose metabolite profile (MS1 intensity, .txt, .csv, or .mztab)"),
+                       bsTooltip(id = "ms1DataFile", title = "Press to choose a metabolite profile exported from MS-Dial, MetaboScape, or a mzTab-M file", placement = "bottom", trigger = "hover"),
+                      fileInput(
+                        multiple = FALSE,
+                        inputId = 'ms1DataFile', 
+                        label = NULL, #label = 'Choose fragment matrix file',
+                        accept = c('text/comma-separated-values', 'text/plain', 'text/tab-separated-values', '.csv', '.mztab')
+                      ),
                        p("Please choose spectral library (MS/MS, .msp or .mgf)"),
-                       bsTooltip(id = "ms2DataFile", title = "Press to choose a MS/MS library exported from MS-Dial (.msp) or MetaboScape (.mgf)", placement = "bottom", trigger = "hover"),
+                       bsTooltip(id = "ms2DataFile", title = "Press to choose a MS/MS library", placement = "bottom", trigger = "hover"),
                        fileInput(
                          multiple = FALSE,
                          inputId = 'ms2DataFile', 

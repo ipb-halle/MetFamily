@@ -6,15 +6,6 @@
 \usage{
 sparseMatrixToString(matrixRows, matrixCols, matrixVals, parameterSet)
 }
-\arguments{
-\item{matrixRows}{}
-
-\item{matrixCols}{}
-
-\item{matrixVals}{}
-
-\item{parameterSet}{}
-}
 \value{
 big string object
 }
