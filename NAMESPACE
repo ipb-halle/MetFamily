@@ -86,7 +86,6 @@ importFrom(QFeatures,
   QFeatures,
   ncols
 )
-importFrom(RmzTabM,readMzTabM)
 importFrom(S4Vectors,DataFrame)
 importFrom(SummarizedExperiment,
   "rowData<-",

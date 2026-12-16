@@ -70,7 +70,7 @@ readMzTabM2qf <- function(file) {
       make.names
     as.character(col_data0[[samp_class_name]])
   } else {
-    "Unknown"
+    rep("Unknown", nrow(col_data0))
   }
   
   
@@ -117,7 +117,8 @@ readMzTabM2qf <- function(file) {
     "Reverse dot product" = NA,
     "Fragment presence %" = "-1",
     "Spectrum reference file name" = NA,
-    row.names = ids
+    row.names = ids,
+    check.names = FALSE
   )
   
   
