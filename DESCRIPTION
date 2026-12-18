@@ -2,8 +2,8 @@ Type: Package
 Package: MetFamily
 Title: MetFamily: Discovering Regulated Metabolite Families in Untargeted
     Metabolomics Studies
-Version: 0.99.15
-Date: 2026-01-28
+Version: 0.99.16
+Date: 2026-12-17
 Authors@R: c( 
     person(given = "Hendrik", family = "Treutler", 
       role = c("aut"), email = "hendrik.treutler@ipb-halle.de"), 

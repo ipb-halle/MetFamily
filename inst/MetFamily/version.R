@@ -2,7 +2,7 @@
 
 toolName       <- "MetFamily"
 toolVersion    <- "1.0"    
-metFamilyAppVersion <- "1.3.16"
+metFamilyAppVersion <- "1.3.17"
 
 packageVersion <- Biobase::package.version("MetFamily")
 
