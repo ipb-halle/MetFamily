@@ -37,7 +37,8 @@ ADD DESCRIPTION /tmp/MetFamily/DESCRIPTION
 WORKDIR /tmp/MetFamily/
 RUN R -e 'options(warn=2) ; install.packages(c("devtools", "BiocManager", "pak"))'
 RUN R -e 'BiocManager::install(version = "3.24", ask = FALSE, update = FALSE)'
-RUN R -e 'pak::local_install_deps()'
+RUN R -e 'pak::pkg_install(c("BH@1.87.0-1", "BiocParallel"))'
+RUN R -e 'pak::local_install_deps(upgrade = FALSE)'
 RUN R -e 'BiocManager::install("RmzTabM", ask = FALSE, update = FALSE); stopifnot(requireNamespace("RmzTabM", quietly = TRUE))'
 
 
