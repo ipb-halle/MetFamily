@@ -32,8 +32,9 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { os: ubuntu-latest, r: '4.3', bioc: '3.18', ubuntu: '20.04', cont: "bioconductor/bioconductor_docker:RELEASE_3_18", rspm: "https://packagemanager.rstudio.com/cran/__linux__/focal/latest" }
-          - { os: ubuntu-latest, r: '4.6', bioc: '3.24', ubuntu: '26.04', cont: "bioconductor/bioconductor_docker:RELEASE_3_24-R-4.6.2", rspm: "https://packagemanager.rstudio.com/cran/__linux__/resolute/latest" }
+          - { os: ubuntu-latest, r: '4.3', bioc: '3.18', sysreq_ubuntu: '20.04', cont: "bioconductor/bioconductor_docker:RELEASE_3_18", rspm: "https://packagemanager.rstudio.com/cran/__linux__/focal/latest" }
+          # remotes::system_requirements() has Ubuntu mappings through 22.04.
+          - { os: ubuntu-latest, r: '4.6', bioc: '3.24', sysreq_ubuntu: '22.04', cont: "bioconductor/bioconductor_docker:RELEASE_3_24-R-4.6.2", rspm: "https://packagemanager.rstudio.com/cran/__linux__/resolute/latest" }
 #          - { os: ubuntu-latest, r: 'devel', bioc: 'devel', cont: "bioconductor/bioconductor_docker:devel", rspm: "https://packagemanager.rstudio.com/cran/__linux__/focal/latest" }
 # Disabling additional architectures until later
 #          - { os: macOS-latest, r: 'next', bioc: '3.18'}
@@ -104,7 +105,7 @@ jobs:
       - name: Install Linux system dependencies
         if: runner.os == 'Linux'
         run: |
-          sysreqs=$(Rscript -e 'cat("apt-get update -y && ", paste(remotes::system_requirements("ubuntu", "${{ matrix.config.ubuntu }}"), collapse = " && "))')
+          sysreqs=$(Rscript -e 'cat("apt-get update -y && ", paste(remotes::system_requirements("ubuntu", "${{ matrix.config.sysreq_ubuntu }}"), collapse = " && "))')
           echo $sysreqs
           sudo -s eval "$sysreqs"
 
