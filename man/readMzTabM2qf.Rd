@@ -30,8 +30,8 @@ it to a QFeatures object with the same structure as the output of
 \code{\link[=readMSDial]{readMSDial()}}.
 }
 \details{
-Requires the optional package \code{RmzTabM} (Bioconductor >= 3.24, R >= 4.5. Use
-\code{BiocManager::install("RmzTabM")} to install it).
+Requires the optional package \code{RmzTabM} (Bioconductor >= 3.24, R >= 4.6). Use
+\code{BiocManager::install("RmzTabM")} to install it.
 
 The SML table is used as main data source. The output is tailored to match
 \code{\link[=readMSDial]{readMSDial()}}.

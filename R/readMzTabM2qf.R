@@ -21,8 +21,8 @@
 #'   kept in `S4Vectors::metadata(qf)$mzTabM`.
 #'
 #' @details
-#' Requires the optional package `RmzTabM` (Bioconductor >= 3.24, R >= 4.5. Use 
-#' `BiocManager::install("RmzTabM")` to install it).
+#' Requires the optional package `RmzTabM` (Bioconductor >= 3.24, R >= 4.6). Use
+#' `BiocManager::install("RmzTabM")` to install it.
 #' 
 #' The SML table is used as main data source. The output is tailored to match 
 #' [readMSDial()].
@@ -43,7 +43,7 @@ readMzTabM2qf <- function(file) {
   
   if (!requireNamespace("RmzTabM", quietly = TRUE)) {
     stop("Reading mzTab-M files requires the 'RmzTabM' package ",
-    "(Bioconductor >= 3.24, R >= 4.5). Install it with ",
+    "(Bioconductor >= 3.24, R >= 4.6). Install it with ",
     "BiocManager::install(\"RmzTabM\").", call. = FALSE)
   }
   

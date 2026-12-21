@@ -40,6 +40,10 @@ runMetFamily()
 
 Or use an R script to process your analysis. See our vignette [Discovering regulated Metabolite Families](https://ipb-halle.github.io/MetFamily/articles/discoveringregulatedmetabolitefamilies.html).
 
+Reading mzTab-M files requires the optional Bioconductor package `RmzTabM`
+(R >= 4.6, Bioconductor >= 3.24), which can be installed with
+`BiocManager::install("RmzTabM")`. The Docker image includes this package.
+
 
 ## Development
 
