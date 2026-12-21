@@ -32,13 +32,9 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { os: ubuntu-latest, r: '4.3', bioc: '3.18', sysreq_ubuntu: '20.04', cont: "bioconductor/bioconductor_docker:RELEASE_3_18", rspm: "https://packagemanager.rstudio.com/cran/__linux__/focal/latest" }
           # remotes::system_requirements() has Ubuntu mappings through 22.04.
           - { os: ubuntu-latest, r: '4.6', bioc: '3.24', sysreq_ubuntu: '22.04', cont: "bioconductor/bioconductor_docker:RELEASE_3_24-R-4.6.2", rspm: "https://packagemanager.rstudio.com/cran/__linux__/resolute/latest" }
 #          - { os: ubuntu-latest, r: 'devel', bioc: 'devel', cont: "bioconductor/bioconductor_docker:devel", rspm: "https://packagemanager.rstudio.com/cran/__linux__/focal/latest" }
-# Disabling additional architectures until later
-#          - { os: macOS-latest, r: 'next', bioc: '3.18'}
-#          - { os: windows-latest, r: 'next', bioc: '3.18'}
 
     # Define environment variables for the job
     env:
@@ -190,7 +186,6 @@ jobs:
 
       # Step 18: Session info
       - name: Require RmzTabM for the R 4.6 job
-        if: matrix.config.r == '4.6'
         run: |
           BiocManager::install("RmzTabM", ask = FALSE, update = FALSE)
           stopifnot(requireNamespace("RmzTabM", quietly = TRUE))
@@ -207,8 +202,7 @@ jobs:
       - name: Run CMD check
         env:
           _R_CHECK_CRAN_INCOMING_: false
-          # RmzTabM is optional and unavailable for R 4.3 / Bioconductor 3.18.
-          _R_CHECK_FORCE_SUGGESTS_: ${{ matrix.config.r != '4.3' }}
+          _R_CHECK_FORCE_SUGGESTS_: 'true'
         run: |
           rcmdcheck::rcmdcheck(
               args = c("--no-build-vignettes", "--no-manual", "--timings"),
